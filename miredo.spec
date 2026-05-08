@@ -2,13 +2,14 @@ Summary:	IPv6 Tunneling daemon
 Summary(pl.UTF-8):	Demon do tunelowania IPv6
 Name:		miredo
 Version:	1.2.4
-Release:	1
+Release:	2
 License:	BSD
 Group:		Networking/Daemons
 Source0:	http://www.remlab.net/files/miredo/archive/%{name}-%{version}.tar.bz2
 # Source0-md5:	1281e7e75bddbde244cd778d99fa22d4
 Source1:	%{name}-server.init
 Source2:	%{name}-teredo.init
+Patch0:		%{name}-tunnel-h-c23-stddef.patch
 URL:		http://www.simphalempin.com/dev/miredo/
 BuildRequires:	judy-devel
 Requires:	%{name}-common = %{version}-%{release}
@@ -92,6 +93,7 @@ Statyczne biblioteki miredo.
 
 %prep
 %setup -q
+%patch -P0 -p1
 
 %build
 %configure
