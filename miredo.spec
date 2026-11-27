@@ -1,17 +1,18 @@
 Summary:	IPv6 Tunneling daemon
 Summary(pl.UTF-8):	Demon do tunelowania IPv6
 Name:		miredo
-Version:	1.2.4
-Release:	2
+Version:	1.2.6
+Release:	1
 License:	BSD
 Group:		Networking/Daemons
-Source0:	http://www.remlab.net/files/miredo/archive/%{name}-%{version}.tar.bz2
-# Source0-md5:	1281e7e75bddbde244cd778d99fa22d4
+Source0:	https://www.remlab.net/files/miredo/archive/%{name}-%{version}.tar.xz
+# Source0-md5:	5bcdbaced54f40b6cb1e9c9a8dbac411
 Source1:	%{name}-server.init
 Source2:	%{name}-teredo.init
 Patch0:		%{name}-tunnel-h-c23-stddef.patch
 URL:		http://www.simphalempin.com/dev/miredo/
 BuildRequires:	judy-devel
+BuildRequires:	libcap-devel
 Requires:	%{name}-common = %{version}-%{release}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -96,7 +97,8 @@ Statyczne biblioteki miredo.
 %patch -P0 -p1
 
 %build
-%configure
+%configure \
+	--with-Judy
 %{__make}
 
 %install
@@ -148,8 +150,8 @@ fi
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/teredo-mire
 %attr(755,root,root) %{_sbindir}/miredo-checkconf
-%dir %{_libdir}/miredo
-%attr(755,root,root) %{_libdir}/miredo/miredo-privproc
+%dir %{_libexecdir}/miredo
+%attr(755,root,root) %{_libexecdir}/miredo/miredo-privproc
 %dir %{_sysconfdir}/miredo
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/miredo/miredo.conf
 %attr(755,root,root) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/miredo/client-hook

@@ -1,11 +1,10 @@
---- miredo-1.2.4/libteredo/tunnel.h.orig	2026-05-08 20:34:53.646503571 +0200
-+++ miredo-1.2.4/libteredo/tunnel.h	2026-05-08 20:34:56.463170237 +0200
-@@ -32,6 +32,8 @@
- # define LIBTEREDO_TUNNEL_H
-
+--- miredo-1.2.6/libteredo/tunnel.h.orig
++++ miredo-1.2.6/libteredo/tunnel.h
+@@ -33,6 +33,7 @@
+ 
  # include <stdbool.h>
-+# include <stddef.h>
+ # include <stddef.h>
 +# include <stdint.h>
-
+ 
  # ifdef __cplusplus
  extern "C" {
